@@ -10,12 +10,14 @@ permissions:
 
 jobs:
   build-ios:
-    runs-on: macos-15
+    # Use Intel macOS to avoid the currently constrained ARM64 hosted pool.
+    runs-on: macos-15-intel
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode
+      - name: Show Xcode version
         run: |
           xcodebuild -version
           xcode-select -p
@@ -45,6 +47,7 @@ jobs:
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           /usr/bin/zip -qry StrataMonitor-unsigned.ipa Payload
+          test -s StrataMonitor-unsigned.ipa
           unzip -l StrataMonitor-unsigned.ipa | head -40
 
       - name: Upload IPA

@@ -24,7 +24,11 @@ jobs:
 
       - name: Install XcodeGen
         run: brew install xcodegen
-
+        
+      - name: Create local XcodeGen config
+        run: |
+          printf '{}\n' > project.local.yml
+          
       - name: Generate Xcode project
         run: xcodegen generate
 
